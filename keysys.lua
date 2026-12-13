@@ -19,7 +19,7 @@ if refreshMarker ~= "tickrate:fresh:v1" then
     return
 end
 
-local API = "https://hospitals-there-consultancy-residents.trycloudflare.com/v1/validate"
+local API = "https://cinema-relax-happy-insider.trycloudflare.com/v1/validate"
 local http = game:GetService("HttpService")
 local send = request or http_request or (syn and syn.request)
 
