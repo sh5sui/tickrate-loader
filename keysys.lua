@@ -1,59 +1,82 @@
--- This file was protected using Luraph Obfuscator v15.2 [https://discord.gg/c3zkVFa9Zn]
+local refreshMarker = ...
+if refreshMarker ~= "tickrate:fresh:v1" then
+    local latestUrl = "https://raw.githubusercontent.com/sh5sui/tickrate.wip/refs/heads/main/keysys.lua"
+    local ok, err = pcall(function()
+        local nonce = tostring(os.time()) .. "-" .. tostring(math.random(100000, 999999))
+        local source = game:HttpGet(latestUrl .. "?_tickrate=" .. nonce, true)
+        local latest, compileError = loadstring(source, "tickrate.keysys.latest")
+        assert(latest, tostring(compileError))
+        latest("tickrate:fresh:v1")
+    end)
+    if not ok then
+        warn("tickrate.wip: Could not start the latest key system: " .. tostring(err))
+    end
+    return
+end
 
-return setmetatable({
-[85]=vector and vector.create,[125]=buffer and buffer.readstring,[99]=string.byte,[57]=string.char,[118]=string.find,[86]=string.pack,[19]=string.unpack,[22]=table.concat,[25]=bit32 and bit32.bor,[45]=typeof,[1]=table.move,[42]=table.create,[16]=buffer and buffer.writei8,[59]=buffer and buffer.readi8,[80]=buffer and buffer.readu32,[47]=buffer and buffer.writebits,[121]=table.insert,[101]=string.sub,[123]=string.rep,[72]=math.floor,[0]=buffer and buffer.create,
-I={1540189526,1540189526,6062859,6808224},Is={},ps={},ys={},__LPH__="LPH!15.2",
-kU=function(T,I,U,l,z,w,_,h)if z<=129 then if z<=125 then local j=T[99](I,_);return j<128 and 18 or 71,I,l,j,_;else local j=128*(h-128);return 227,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=141 then return 181,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 64 or 39,I,q,U,_;end;end,
-mW=function(T,I,U,l,z,w,_,h)if z<=104 then if z<=102 then local j=T[99](I,_);return j<128 and 150 or 145,I,l,j,_;else local j=128*(h-128);return 181,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=124 then return 228,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 129 or 237,I,q,U,_;end;end,
-lZ=function(T,I,U,l,z,w,_,h)if z<=83 then if z<=63 then local j=T[99](I,_);return j<128 and 215 or 119,I,l,j,_;else local j=128*(h-128);return 222,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=97 then return 244,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 181 or 208,I,q,U,_;end;end,
-jX=function(T,I,U,l,z,w,_,h)if z<=129 then if z<=118 then local j=T[99](I,_);return j<128 and 157 or 76,I,l,j,_;else local j=128*(h-128);return 106,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=159 then return 106,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 172 or 29,I,q,U,_;end;end,
-wK=function(T,I,U,l,z,w,_,h)if z<=156 then if z<=153 then local j=T[99](I,_);return j<128 and 59 or 89,I,l,j,_;else local j=128*(h-128);return 55,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=172 then return 117,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 33 or 39,I,q,U,_;end;end,
-pC=function(T,I,U,l,z,w,_,h)if z<=149 then if z<=147 then local j=T[99](I,_);return j<128 and 56 or 179,I,l,j,_;else local j=128*(h-128);return 171,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=158 then return 192,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 127 or 241,I,q,U,_;end;end,
-cM=function(T,I,U,l,z,w,_,h)if z<=156 then if z<=143 then local j=T[99](I,_);return j<128 and 193 or 220,I,l,j,_;else local j=128*(h-128);return 218,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=171 then return 38,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 160 or 228,I,q,U,_;end;end,
-oG=function(T,I,U,l,z,w,_,h)if z<=86 then if z<=76 then local j=T[99](I,_);return j<128 and 243 or 192,I,l,j,_;else local j=128*(h-128);return 76,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=95 then return 44,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 236 or 171,I,q,U,_;end;end,
-bR=function(T,I,U,l,z,w,_,h)if z<=99 then if z<=82 then local j=T[99](I,_);return j<128 and 19 or 18,I,l,j,_;else local j=128*(h-128);return 55,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=113 then return 54,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 91 or 215,I,q,U,_;end;end,
-rF=function(T,I,U,l,z,w,_,h)if z<=104 then if z<=97 then local j=T[99](I,_);return j<128 and 113 or 92,I,l,j,_;else local j=128*(h-128);return 63,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=108 then return 99,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 32 or 87,I,q,U,_;end;end,
-cI=function(T,I,U,l,z,w,_,h)if z<=83 then if z<=77 then local j=T[99](I,_);return j<128 and 159 or 104,I,l,j,_;else local j=128*(h-128);return 25,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=112 then return 206,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 192 or 149,I,q,U,_;end;end,
-fF=function(T,I,U,l,z,w,_,h)if z<=131 then if z<=118 then local j=T[99](I,_);return j<128 and 126 or 31,I,l,j,_;else local j=128*(h-128);return 23,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=135 then return 82,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 213 or 157,I,q,U,_;end;end,
-nI=function(T,I,U,l,z,w,_,h)if z<=150 then if z<=144 then local j=T[99](I,_);return j<128 and 240 or 230,I,l,j,_;else local j=128*(h-128);return 206,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=159 then return 34,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 209 or 69,I,q,U,_;end;end,
-tY=function(T,I,U,l,z,w,_,h)if z<=132 then if z<=117 then local j=T[99](I,_);return j<128 and 35 or 151,I,l,j,_;else local j=128*(h-128);return 133,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=151 then return 16,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 232 or 95,I,q,U,_;end;end,
-jH=function(T,I,U,l,z,w,_,h)if z<=145 then if z<=140 then local j=T[99](I,_);return j<128 and 127 or 201,I,l,j,_;else local j=128*(h-128);return 244,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=163 then return 116,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 147 or 107,I,q,U,_;end;end,
-wH=function(T,I,U,l,z,w,_,h)if z<=81 then if z<=67 then local j=T[99](I,_);return j<128 and 201 or 20,I,l,j,_;else local j=128*(h-128);return 163,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=110 then return 96,I,l,U,_+1;else local q=T[99](I,1+_);return q>=128 and 209 or 106,I,q,U,_;end;end,
-[958219-2815]="!2!U!V#`!(!g$1$E#B$a$:!Q!`#4!^!S!X!M#,$2#'#D$G!W$)!r!v!N#P#N!R#{$L$O!F#-$U!P#M!8$3#~#y$*!1#P#q#m!B#G$H!K!h!m$8!Z#t!=$T$]$<#4#J!5$?$G#}#U#q!`#2#1!(#$$X!P!A#8!I#&$@$I#H#:$S!f!o!C$j#}#A!8![!v$3!g!<#i$f#>#X#$#-#($.$O$/$U#?$H#W#K#l$4!=$B#O#p!8$D#R!l!j!3$I$?!=!x$G#+#T#E#N#W!s!O#m#[!0#)#m!y$>$E#y#m$N!t#I#D#O!Z!y$#$8$+!H!X#'!K#t$!#H#~$<!M$2!?$g#r$V###u$Y!6#6$8!}$C$($L#[!L$D!h$h#Q!m#v#e!o$W!_#F!f!F!0$%#q!~#d$i$K#S$-#d#s!v#~#-$8#M!>#*$G#/#b!($Y#`#6!V$9#Z#(!V!1!!!1!H#.#>$P!:!U$J#U#V###k#T#w!9!!!2#@#:!?#P$^$A#?!v!c$4#k!'$0!M!4#'$Y$6!S#.$;!=#K$E#Z#G##!C$Q!|$5!^$0$Q$A#O$C$C!H#6!N#g#N$>#4$=!a#^$=!.!q$`!L#g$J#1!-!F$:#u!,$!!~$=!H$d!Z#U$Q#c$.#V$T!9$H!n#0$+#w$M$Z!.!:!b$e$>$9!a!($Y!=!8!O#k#p#Y!p!w!j!<#8!(!|$8!d#`$i!F#V!@#<$F#M!-!'$O#/#/#q!B#I#G!$#<$)!J#J!Z#;#B!<$8$.#G!j$K#|!{$E!/#I#z!b$%$,$T!P!2$e#d#2!r!i$i!6!d$X#,$S$N#0#L$L!c#G!p![#:#Z$B$,#)$.$U#d!0#K$?#g!T#c$>#@!o$*!H#+!N!t#R!Y$^!!##!O$H#W!P!)!;!1!e#+!R!W!n#T#6!?!]!;#&$L!5$`$J!.$W#!$E!k#8!X#G$:$b!:#v#[!l$8!;#h#]!#$6$]!k#)!e#e!Q#W$g#E$>$B$h#g#q!7$G$/$:!(!9!-!q!T!/!R#+!W$a$M$g#[$4!G!V$V!N!J!s#0!%$H$4$c!d#y#O$b!Z$)#e#V$^$F#E!}!_#U$W#a#b!=$c$2!-#($;$L#S#=#K!K!h!4$^#t#{!w#.#i$*!a#D$7!+!O$c!8#v$]#a#K#=#(!r#/#-!z#N#2#Y#l#f$J!'!`$%#U#&$@$-$S$R#-$9!$#h$(!V!p!?#j#e$+$@!#!n#.#v!q#?!&$0!8!'!p$L#h!~$N$g#r!C!#$D$0#D$I!|!<!~#S#T#B!@!K$Z#H$+#q$c$2!9$K#H$i#+#!!W!B!}$Q!s#A#z$'!W$H!p!a#Y!`#7#C#B#]$*!@#l#K#T$K#P!}$&!y$4!E!p$M!;#Y!,!'#w!X![#e#Z#?$P!#$M#>!(!t!b$E$E#[#}#9!3#!!)#B#P$9$H$<$d#*#e$8!/!_!(!4#|!/!8#>$P#l#$#8!a#]$4$X#H!(#a#`$B$)#H$h!Z$)$=#T#5#V#@!!!t!G!R!b!q$X$,#F$-!n#r$H!Q!}!{#6#V#$!l!<$;$,$U$H!{#j#U$?#g!8$)#S!{#f!s!f!u#:$9!:$.#0#)!l!o$6$M$Z#Z#j$8!o#J!k$F!N!>#;#u#o#w#t!'#:!|!q#G!u!%!U!8$e#q!l$F!A$$#1$5$)#H!G$J$C!p#l#N!g!^#X#Z#7$G!}!V#-#=$M$b!5!4$U#m!I!A$+!<#O#X$S#2$/$*#v$/$f#d!.!6$^!h#<!X#5#-!G$[!z$&!J#'!P$2!}#l#U$V!Y#S$2#6$.!@!t!S$U!r$;!~#u!6#*!d#p!s$&#l#M$h#[$E#{!X!l#)!f!L#)#t!E#l!/$E#p#`#x!A$/$`#E#T!r#&#*#g#y!*#Q$##=!n$b!)$5$E#d$K!;!$$/#m$%$5#,!t!^#/#!!Z$,!W#p$B$/#A!~!:!$$#$]$-#n!~$T!.$@$g!x$:$U!_#Q!K#y$f#4$M$Y!^#e$c!>!Z!+$A$&#U!^!m$:#:$J!!$-#g#Y#N!l#4!6$&#I$:#{$!$.#{#b$)$]$j!n#{!R#Y!`$c!u#;!z!f!S$b$0#(!d!s$R#,$!$T!t!q!I#3!J#`#a$%$#$4#l#S#Y$)#L!z#d!P!`#$!p!O#.$5!!$J!@$:!l!f!,!q#.!r#d#f!k#r![$X!a#r$;#v#+#I$2$<#F#|!M!o#:!R$W$0!0$,#9#j!{#b!/#U!m$$!_!N$3!+$j$S$L!P!:!:#>!0#^$`#A#W$L$Q#N!q$^!S!b#$!i$8#A$(#w#O!M$R#8#3#-#m#B!F$O!>!B$?#l!]#>$X$R#'$+#9$I$=#o#,$G#L!(#D!/!P!n!:$R$T$]#F$-$^!1!V#/!($C!X!S#P##$`#.$0!y!>$9#K!A#`!c#N#u$K!w#N$V$.$G#=#/#C$g#E$j$j$[#8!Y#H!Y#2$1#U#=#$!$#n#*$($$!}#D$h#!#<#B$H!3!n$b#i#w$H!t!##/!,#B#g$1#D!X$G#2$N!e$!!G!p$Q!I$e$a!+#<#~$4!u$L!$!V#b#}!!!y#z##$P#e$M#[!L!]!M#+$5$S!X$>#J!R#C#6#Z!O!.#D#n#Q#)![#G#e#_#p!%$$#G#'!-$Z!8!F#0$B$%#H!?#-#L#d!n$<$4!9!z!U!}$,#J!r!`!e#E!}!@#n$1$-!R!K#0#!!y#j$j!$#o#_!F#0#q#<#O$S!.$;!C#d!y!;!m#]$j$F#X!(#/!3!s#N#c$A#7#Z!Z$e!'#v#A#h$J$a$A!y$W!H#M!.!U$E#W!`#d$$!I!X#F#z$h#1!v!M#c#%$E$1#)#z#e$X!A!`#D!e$j#?$;#w$#!.!r#%$N$9!E#~!!#z#~!;!A!}$0#e!i$W#g#X!E!`!*$;$A!9!,!p$@$.!X!W#D#F#[#%#H#'#~!>#b$7$3#?!e!6$]!Q#T#i#0!A$d#<!/$_#N!<!9!-#&!x#M#i$H#O!X!=$K#t#E$6#w!C!D#.!##A#+#l$2$N!1!'!1$3$V#-$e#T$Z#($_#!!'!2$Y$G$5#Y$X#v!H#E!+$($9#>$;#h#%!H#*#z!?##!&#m#Y#`!}$G#.$O$7!>#g!.$##-#K#K#{#N$I!s!)!m!3#y!:$I!I#s#R!G$G!e!W#R#}#s!1!A!l$%$T!i#?!3$]#~$:$f#5!l$e$`!L!D!h#Z!d$-!w!@#u!b#5!h!*!f#)$;!v!D#&#:#0!|#v!2$A!q#%$e$4$[#E$!!S#u#Z!M!X#,$i!<#o!M$S$A##!6#(#y!/!l$U$5!D$b$4#[##$8#/!?#J!3$&!8$,#v!t!=#r#!#u#M!O#/#!#}#n#z$.#U![$d#-$)#d!;$`!7#<#*$M$J$$$G!v$.$5##$Y!W!^#3!%$Y$H#!!=#-#_#F!&$1!X!<#o!-#<$8!]$;#@!$#M!)$A#f!a#S$a#G#K$B#f$4$I!,$3!q$4!_#O!($a#%$S!7#j$i#6!e#+!|#3#s#Y#&$,#1$6$A$i#(!V#X#B$#!>#&$R#K#q#Y$5$L$5!;!w#b!2$5#R#7#$!7!O#h!=$X!*#G#r#w!%!i!6$T#J$a#C!G$%!U!.!{$9",
-[955136-9300]="!l#O!E#T!-$>$%!w$g$S#`#X$1#x#7!t!f#L#V#^#z!|$O#x$U!K#<#k!v!J$F!;$6$;#!!6#:#$#O$@!?!=!*#y$M!T$,#9#5#C#r$K#Z#f!Y#.#s!s#H!-!U$a!S#+!a$U$9#R$b!q$&$D$j!h#T$`!z!u#y#5#q#<$Q$c!h#y$5#D#J$T$T!e#N!;#m!1#1$@$j$D!0!U!~#B#7!v#B#G#;$'$S$9$_$1#O$!#%!M#G$S$2#$#w#%!,!(#H$.#1!1!-#o#K$=#9#;$J#A#y$E$:#R$V#s!T$S!1#P##$S#6!t#/$4#R#)!X!S$2!C!B#F#L$,$b#_$4!n#r#|$>#&!<#s#;!0!u$d!A#@$]#6!h#M$h!o#x!1!i#@!S!d!R!Y$M#:#&$(#o!8$$#Q!!!]#h#t$,#V$L#7#%#'#%!?$H!o#M$@#`$c#h$1!+#?#e!y!>#X!m#M#M$B$c!G!{#w$M!9$X#a#9$_$8$F!`$X$8$Q$e!/$b!E$d#b!F#t#e$9#L!(#G!g!<$c$K!s#R#z!H#$#H!a$%$'!_$^#l$&$Q!I#y!p!|#+!4!m!c#7#b!K#h!C!3#[#7#f$1!)!2$7#w!Y#)!'$e#G#Q$<$)#{#Z#`#h$d#O!q$+#[#&#}#_$_$&#5!;$L!s$]!7#<!1$e#G#c!_#'$4!8$P#O!s#e#4!s#l#]$4#f!5#W$L!r!1$A!e!]#]!X$G#5!5#h!|#H#N#f$K$-#E$_!x$##P!1$O#`#J$H!c!o$4#P#n$@#D$6#1#,#3#K$R#?!|$6#U#M#K!,#o#J#,#%!:!d$0!8!D#d#D$2!M#k#@!o!h!5$B#_#G$j#:!I#T#Q#/!c#I#N#E!9$7#c#C$H!4!H#1!5!{!!!!!/!6#9#+!F#=#B$j#x$/$^$X#(!Q#0#s$?#*$N$,#4$F#]#b#9!F#W!#$@$b#~$$#A#g!>#*!]#c#U!k#'#,!o$J$M#)$S$T#*#O!w!A#H#w!{!B!F!E!b#p#c!Z#l$+#Y#B!8!g!@$^!4#U$e!9!d!6$I!($L#z#.$8#p$f$=$?#2!L$E#N!~#Q$K#2!S$K#2!t#d!v$`!*!r$-$e$X!e!V!Y#a#4#g!~!-$+$)$a$*!K#G!S!D#P$R!H!r#4$h#t$;#v!O!j!.!D#I$!#&$7#G#'$X#%#_#F#5!f!!!7!=!m#z$T$h!U!`!.$J!f#'!y$X$9#M#B##!1!N!B$Q#+$+!>!O!]#`$8!]#Q#3#v$'!=!=#H$e$L!z$H$[#N#i#k!G$R#x!i$]!+$H#R!$#>#g!X#z#l!4#r$e#(!q!u#?!y!#$h##$F#~!G#9!1$J$:!Z!5$e$,!<#?#Q#I!8!m#X#8!>#Q!N!5$M!.#Q#r$>$2#m!F!:#A$!$d#M#3!g$'#m$#!f#+!a!_!}!R$$!d#-$h#E#=#>#(#y!5$b#t!M#w$!$?$3!]#7#X$g#y$B#d#a$M#<!M!N!{#]!Z!h$C#p#R!T!x!##+!l!_!,$b!<#X$R#u$J!=!j#t!^!V!u!m!X$c!(!7!S#=$$$T!8!a!w!?!s$-#n!}$E$X$:$=!i!^#B#*#y#h!K$E!c!5!V!:!Z!A$8#Q![#a!6#:$X!O!B$'#c!N#L###4#}#Z#V$f$$$G#c!$$#$7!$!j!g#)!x!E$G#L$?!j#u$5$Z$.#k$@$<!i$<!r![!h!X!S#Z$a$h#<$I!=$5#n!6$S#b#Y!u!t#)$/#3#<!9$A$L$M!x$<!^!w#7#H!3$]!E$c#o$U#w!3#F$8$M!I!6#L!L!&#p!F$1!y$##L#2!M!j#l!k$9!j!*!/!3!-!}#U$E#&!K#l#H#v#Z$G#r!D#i!!$H#,!J$&!B#q#t$U!V!C!r$P#W#T!u!L#d$Q!j#:$D#y$C#h#L#7!3!w$Y!g!+$T!5#W$6$5!{#0!}$a$%!o!T$8#+$O#j#L#C#k$D$S!!#&#x$<!_#)#_$:!o$)$g$]#W#y$J#:!G$@!w$,#^$U#%#<#Y#5$,!-$R!n!e!A#f#Y$Y!@#;#m!A#$!c$)!v#v#1!_$&!B!z#8##$Z###_$;$'#1!&#S!+#N!w#J!I#*#H!~!`!x!u#(!v!J$A#I$4!g#@!0#4$%!{$F#;$_!!#a#c!=$e#P$+$H#x$?!Y#[#|$7#2#/$D!k#Y$3#E!V#p!l#p#p#*$G!D!_!V#x#l#($H!($5$B$O#L#O!P!e#e$1!P#c!c#/!h#9$[#e$@$0!)!($B$,!q#f$1!W$9!F$e#,!|#p#z#>$2!6#!$@!d#x!($C!6$'$4#.#?$`$/$Z!^!y#;#=!}!Q#9$8#D$C$j#j#4#a#+#%#R#K#p![$C#.!6$@#_$A#y!H#S$Y!0$K#x!C$_!v!<#O!o#$!P#'!f#$$*#Z#g$S$X$@!i$>!v$0$-#~!y#R$h!*#:$Y#|$,!p#w!p#J#7!Z$9!U!}$i#m!T$G!7!>!h#_#_!6$+$'$S#:#r$Q#_$O$A!V!V#c#U!H$L$C!g#|#~!<$@#Y#x#d!g$!$G$U#f$0!d$g#{#z!D#M!_#)$8#*#N#=#U!d$G!}$K!i!F#>$`!m!&!O!<!Q$Q#>!4$0!z!H$h$Y#<!e#J!2!9!e#1!@!a!<!.$I!3$,$2#'#Z!*$1$2!.!O#3!0!X$^!M$%!s$.$%$@!$$.!N#1!M!($2#W#^!k$j$4#S!5#S#d!?!^!X$R#'!^$#!*$c$X!l$>!*!m$E$5#k#E!f$T$2#a#4#O#k#3#M#o#p#i!'!h$H#U!2#j#u#C$_#q#P$%#2#8$b!R#!!C!1$I$H#t$:$X!w!I$Z#[#Q#K#Z#b#0#N$^$,#W#:$0$]$V$-$0#B$H#G$9$+$U!p!p#^#$!($!#q$W#J$S#G!8!<$&#K#/!'$<$K$f!'#9$%$L!l!S$h!%$7!b!}#(!;#h$2!)$]!k!]$%$0$7$%#o#V!+#l#<!^#o##!$#^$^$6#L!K!W$$$d!E$A!<!:#T#@$'$-#,!I!O#K#0#f$3$8$J!&#@$4!*#;$/$]$U#X!G#&$K#m#h#2!i!,#V#r$>!2$M#N#^#9!'#W#V#;!S$3#7$N$8$,$%!v#J#`$P#v$O#g!S#@$A$+!{$<#:!+#5#1$9!P$T!n!|$e!t$>#%$=!,!=$]$'$!!<!K$]$B$-!m!O$X#z!;!F#'!,$L$F!n!^#,#L!J#G#J!-#w#K$]#G!]!y###y!F!(!l!,#b$c#3!q$/$a$i$Q!G#t#H!k$2#g#z#o$U#R#s!2$#!y!r!_$L#r!v$/!$#6#{#A$6!&#Z$J$G#M!-!G!D!X!5!`#d#/$E$U!K!(#M!=$^!^#j!^#6#z!r#b#9!z!w!]!f#*#8!h$$$-#I#*#m$!!c!Z$2$*!`$^#p$d#1!B$$!B$`$3#/$/!%$Q$:$?!/$J#]#H$H$4!u!|!l$Y$G$9$9#g!O#@$F#_#x#G!,$j$L#b$.$]$X$?!D!r!=$R#-$a!m!+!0#!#,!t$7!D$C#d!l$1#y!c!-$Z$&#I!h![$R#]$R!)!d#Q#/$5#2#A$_!a$j!'!c$7!@#3!r#V!M#A!`!~#Q$<!7#j!r$6#A!-!f#K!v#k",
-[989433-6749]="#z$H$0!e$B!^#2#S#D#y!a#D!M#A$P!g$E$Y!D$<#q!j#e#t#w$b$a$>!-$5$N#/#2!8$A!*#C$j!e!^!c!)!t!s#2!t#3!(#%!j!p!`#y#`#x#r#~#.#y!A#]!~!L#8$a#X$0$O!J!a#D#]#/#%#d#>#@$=!J#k#)$T!6#Y#p$##H#;$,!u!,!k!>#O#`$2#{$0!P!m#o#j!1!{#S!i$_!m!'!i!Y!+$U#+$)!+#0$S!,!,#c!t!s$T!u#^!(#w#/#`!K$Q$/#,#L!&!a!=#_#*!##c$a#f$j!`#a#}!O#p#?#X$##x!]$##2!J$.!r$=$.!M!d#$!B#8##$A#;#*$,!o#)$V!F!'!.!I$D$/#!$0!_!4$L#0!,!z!G$8#3#[!K$Z!7!r#l#8#N!t$<$K#_$$!4#k!c$8$L!B$C#Y$.$,$:!5$]!p#M![#7!6!K#a$K$0$`!_$E!:!=!(!,$'##!N#Z!X$=!8#4$I$4!@!k$>$9#e$Q$2$c!T#e$)#9#R#q!4!U#;$I$?#b#o$?#[#n#f##!2#:#8!m!&#X!}$=!V!f![$a#h$0#/#D!5!e#m!s#b#)!>#*#X#v$D#W!1$M$7!a#)!H#/$S!)#Y!j$6!q!P#U#0#]!8$D#8#U#6#8#E#k![!{!^$+$H$b!g!m!:#S#J$`!u#&!i#Q!M!##X#1!N!]#)$c#R!2#3!'!M$Y#@$##F$1#U#q#{#8!#$-!B!v#}$b#c!y#h$.#7!s#~#G#O!T#|#S$!$^!n#k#4$U!A#n#m$1!:!k!A$?#`!{#f!T!<!e$i!n#u$3#k$C!G!i#u$1#v#|#w#F!X!Q#|#s$4!<$c#F!:#f!K$@!k!}$K#;!z$G!=$?#)#S#.!D#T$F!t!d$N#g#S#F#m#k#;!g!*!d$h!x!t#W$!!9$8$[$D!}#e$&#-!5#w$*!I#J!x!l#3$c$8!$$C!r#m!`$S$H!'#D#F#)!{#8#!!p$J#=$Y!h#U#B$g!p!~#u#m!/#M!*#]$6#N$a!C#i#n#x#)!t#{!&#<#G!d!0#R#p!{$H!$!t!>!a$%!8$>!8$>$9#G$6$2!w!4$c!.$V$d!J$$#%#u!7$S!f!0$G$^#B#>$L$S$>#&$/#Z$U$*!*#:!u#|#A$;$,#@!X!e#P$Z#'$H#9$1$S$-#G#H#a#p!>$;!P#K!u$V!4!4#Z!S#H$:!e!S$I#S$N$##V#!$(!Q#N!p#(!K$C$)!+$*!0#8#M!q#;!8$R#j$L#N#/!J$5!g!{!'$H#}#)#Z!$$E$?#_$2!1!u$H#'$#!5#:$h#C!i!y$h#<!)$L!B$&!/#/!9$2$V$8#j#c$f$C#&#d!|$%#%#V$A$5!V#O#%!C$W#9!G#Z#s!o!,#,$]#1$A!L!]!'#`$'!%!Y!m#b$9$7$*$Z!x#|!x#j#g#Q$B$4$#$_!u#v#3#}!j!x!a!{$8!3#@$M#E$:$%$?!o!c#6!=!G$d!v$J!A!5!M$+#;#u#y#9#n$/#l!<#.$_!q$A!t!_#6#'#$$/$a#K#/#A#p#8!@$S!e#`$8!T#W#^!$#!#:#s$D$1$U$e#`#}!8$J!2!3!o$@!r!A$##-#d#3$7!y!>!g!,$>$@!k$E$$!:$0!{!/$%#5!@!D$e$1$:!9$(#*#5!$#}!Q$N!b#S!t!+!7$*#=!L$.#I!)!O$/#j!:!,$%#K#q!q$g$/!V#=#4!?$0$8$1#'#z!J!}#4$&#W#E#=$d!;#]$_$X#j$5!a!!$>$M#L#b$L!u$d#8!|#|#H!<!u!=#y$Y#>!b#,#J#4#t$,#`!i!5!4$6#O#V!k$>#I#g![!T$I$S$2!8$6!$!-#5#8#w$&$*!0#<!P$A!~$e!}#E!M#%#J#x!J$J!(!t!s#t#[#L#T!f#0!h#`!x$2$M$e#P#%!E$6$V$N$Y!w$/$)!`$b!w$3$H!G#+#4#T!F!o#K$Q$Y#:$T#y$D$N!s!G!|!8!Z!F$K$E$=$M$b!O!x$c!g#,$j$@!J!U$B#t#%#M!V$X!(#C$@#3#C!p!5!M#T$W$S!{!V!F#0!|!X#f#h#g!Q#y$&#k#6#<$6#B$J#$#<#s$I$Z$a!o#e#2#f!P!6$X!c#l$S$)$H$!!4#B!Y!H#m#m!g#z#N$T#L!o!4$'#4#8$5!@#P#m$S!G#x#(!I!$##$c!z#L!N!C!j$C#`!F$?#L!F!9$E#}#`!y!;#n!f!?!e$a#G!I!8#}#q$]#~!+#=!o#V$@#:!G#D#3#-#m!]#m$+#9$/$[#H#B!4$C$D!z#S#3#j#M#H!/#z#5!i!K#b!n#8!G#?$J!8!?$W$K!i$C#}#!!_!V!t#[!t#d#v!V!p!s!j$L!d#2$S#|!7#J$U#h!O#{!6#a$L!L#W!~##!f!F!i#X$e!:#t#5#&!C#|!b$K#`$)#)!+$e#}#>#v#U!,$H$D!P!0$4$/$Y$V$H$8$H#{$a#b$Q!{$%#,#r!5!S!'#w!A!M!4$7$I$`!%!r!f#y#<#4#`!2!X!,#g!5$j!g#k#s#c$N!w$-!(#8$G#u#s#N$6$_!T$R$V$U$$#A!/!|$C#G##!L$F#h!x$,#9!t#4#p#$!b#o#c#R$W$e#j#p#7$-#j!|!^$(#I![$e#Z#`#C!R!W$(###a$.!5!D!c!e#B$7#.#R#W#(#K!/$W#W$Y#'$G!U#q$H$^!/#h#]$2#{$Z![$f!y#|!J#j$8!N!z!p!M!y!`!?#q!N#_$<!S#G#m#a#8#u#-!R#,$.!Z$!$(#/$g#j!C!+$#$Z$]!e$B!Y!i!?!'!A!z#Y$C#^!1$f!6!`#C$!#k!u#0#<!R!N#@$A!U#W$A$0#=#}!c!#$1#J!+!m$'#]#E!8!`$5$j$4!)!L#'#U#2!1$$#q$0!2#?$W#!$D!l$A#Y$L#[!L!i!-#a!_#K$c$.#b!F#i#`#t!1!l!:#z!n$##C#L!r$/#x!u!4#!!M!?!g#f#V#x#R$Z$Y#x!g!s!v!G!-!|$$$Q$3!<#0!K#x#m$O$a!^$^!S$j$f!Z#-#x$4$[!Y$*$R$G!6$,#]!<$6#q#P$'#o!,#o$D$5#O#p#$!J#4!o#S#(!U$h$,!p#.#`#t$*#(!!!2$b$`#{$f!N#g!I#7!g!]#E!&$e$V$W!h!9!~#t!~!#!7$(#7!i!5#a#d!O!]!1!?#3#N!J!v$a!8!5!0!_#>#D#w#]!F#<$S#X#8!*$>!j$?$,!}$#$G#O#W#!#:$K#K!D#{!K$_#_!L!}#;#N!*$f#4#,$($S#P#)!Q$0!o!2$Y$>$b!E!C$O!j!O#/!s#0!4$V#-$d!k#G!-!U#M#7#J$;#7#:!e!b!m!n#-!w$H#C$]!{#`$1$1!'!f!G!-$E$[!h$X#i!@$e$1!L#}#^#*#o#v#f$*!9#+!J$6$`!!!m!,#>$c$Q#B$J#7$2$<#E#p!*!?!u#-!G$P#7$]#(!V#=!s#b!c#C$:#F$)#l#9$S#4#z$R#]#1$i#H!)!S!B!_#R!z$B!j!m!c!~$V#?!E$1$E#Y!`$f!w#]!`$X!z$E#.$D$K#^!~!:#*!r!l#m$1#f#z#>#?#:!W#m$&$E#L#p$h!!#<!U#v#b#g",
-Ms=function(self)
-return function(...)
-local _AT={sample=6,position={0,0,0,0},size={0,211,0,132},controlPoints={{{0,6,0.0625,3},{0,-3,0,7},{0,0,0,0}},{{0,-3,0,-5},{0,0,0,0},{-0.125,2,0,-1}},{{0,-7,0.5,7},{0,5,0,-5},{0,0,0,-2}},{{0,4,0.5,-1},{0,0,0,0},{0,4,0,2}}},queries={{method="GetLength"},{method="GetPositionOnCurve",t=0.875},{method="GetPositionOnCurve",t=0.23076923191547394},{method="GetPositionOnCurve",t=0.25},{method="GetTangentOnCurve",t=0.20000000298023224},{method="GetTangentOnCurve",t=0.6000000238418579},{method="GetTangentOnCurve",t=0.875},{method="GetPositionOnCurveArcLength",t=0.2222222238779068},{method="GetPositionOnCurveArcLength",t=0.8999999761581421},{method="GetPositionOnCurveArcLength",t=0.6666666865348816},{method="GetTangentOnCurveArcLength",t=0.800000011920929},{method="GetTangentOnCurveArcLength",t=0.625}},taskDelay=510,folderName="1106469638",digest="d13bc4f87bf52005956238d641df5c178f01e45f27c52172d80749f1c447ada9"};
-if _AT then
-local _rok=typeof and typeof(game)=="Instance" and type(Instance)=="table";
-if _rok then
-local _aok=pcall(function()
-local par=Instance.new("Folder"); local kid=Instance.new("Folder"); kid.Parent=par; par:Destroy();
-if kid.Parent~=nil then error("folder-lifecycle",0) end;
-kid:Destroy();
-end);
-if not _aok then self.I[1]=self.I[1]+1 end; -- fail closed: tamper corrupts the decode seed
-end;
-end;
-local _A="!#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~";
-local _rev={};for _i=1,#_A do _rev[string.byte(_A,_i)]=_i-1 end;
-local function _dec(_s,_seed)
-local _o={};local _n=1;local _st=_seed;
-for _i=1,#_s,2 do
-_st=(_st*48271+289613977)%2147483647;
-_o[_n]=string.char(bit32.bxor(_rev[string.byte(_s,_i)]*92+_rev[string.byte(_s,_i+1)],_st%256));
-_n=_n+1;
-end;
-return table.concat(_o)
-end;
-local _ks={982684,945836,955404};
-local _ps={};for _i=1,#_ks do _ps[_i]=self[_ks[_i]] end;
-local _src=_dec(table.concat(_ps),self.I[1]);
-local _ld=loadstring or load;
-local _fn,_err=_ld(_src);
-if not _fn then error(_err,0) end;
-return _fn(...)
+local API = "https://api.nameify.cc/v1/validate"
+local LOADER = "https://raw.githubusercontent.com/sh5sui/tickrate.wip/refs/heads/main/loader.lua"
+local http = game:GetService("HttpService")
+local send = request or http_request or (syn and syn.request)
+
+local function typewrite(text)
+    for i = 1, #text do
+        rconsoleprint(text:sub(i, i))
+        task.wait(0.008)
+    end
 end
+
+local function authenticate()
+    assert(not API:find("YOUR%-LICENSE%-DOMAIN"), "Configure the license API URL first.")
+    assert(type(send) == "function", "Executor does not provide an HTTP request function.")
+    assert(type(gethwid) == "function", "Executor does not provide gethwid().")
+    local device = tostring(gethwid())
+    assert(#device >= 8 and #device <= 512, "Invalid device identifier.")
+    local environment = type(getgenv) == "function" and getgenv() or _G
+    local supplied = environment.key or key
+    local automatic = type(supplied) == "string" and supplied:match("%S") ~= nil
+    local licenseKey
+    if automatic then
+        licenseKey = supplied:match("^%s*(.-)%s*$")
+        local started = os.clock()
+        typewrite("[*] Authenticating...\n")
+        task.wait(math.max(0, 3 - (os.clock() - started)))
+    else
+        typewrite("[+] tickrate.wip\n")
+        typewrite("[*] License authentication\n")
+        typewrite("[?] Enter your redeemed license key: ")
+        licenseKey = rconsoleinput():match("^%s*(.-)%s*$")
+        typewrite("[*] Authenticating...\n")
+    end
+    assert(#licenseKey >= 16 and #licenseKey <= 128, "Invalid key format.")
+    local response = send({
+        Url = API,
+        Method = "POST",
+        Headers = { ["Content-Type"] = "application/json" },
+        Body = http:JSONEncode({ key = licenseKey, hwid = device }),
+    })
+    assert(type(response) == "table", "License service unavailable.")
+    local decoded, data = pcall(function() return http:JSONDecode(response.Body or "") end)
+    assert(decoded and type(data) == "table", "Invalid license service response.")
+    assert(response.StatusCode == 200 and data.ok == true,
+        tostring(data.error or "License validation failed."))
+    typewrite("[+] Authentication successful.\n")
+    task.wait(2)
+    local source = game:HttpGet(LOADER .. "?t=" .. os.time())
+    local compiled, err = loadstring(source)
+    assert(compiled, tostring(err))
+    rconsoledestroy()
+    compiled()
 end
-},{}):Ms()(...)
+
+rconsolecreate()
+rconsolesettitle("tickrate.wip")
+local ok, err = pcall(authenticate)
+if not ok then
+    warn("tickrate.wip: " .. tostring(err))
+    pcall(function()
+        typewrite("[-] " .. tostring(err) .. "\n")
+        task.wait(5)
+        rconsoledestroy()
+    end)
+end
