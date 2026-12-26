@@ -92,6 +92,12 @@ local function authenticate()
         stage("license session accepted")
         return data.session
     end
+    if consoleOpen and type(rconsoledestroy) == "function" then
+        stage("console close before network begin")
+        rconsoledestroy()
+        consoleOpen = false state.consoleOpen = false
+        stage("console close before network complete")
+    end
     local session = openSession()
     local contentUrl = API:gsub("/v1/validate/?$", "/v1/content")
     assert(contentUrl ~= API, "API must end in /v1/validate")
@@ -151,16 +157,9 @@ local function authenticate()
         return compiled(privateLoad, licenseApi)
     end
 
-    stage("authentication success text begin")
-    typewrite("[+] Authentication successful.\n")
-    stage("authentication success text complete")
+    stage("authentication complete")
+    print("tickrate.wip: authentication successful.")
     task.wait(2)
-    if type(rconsoledestroy) == "function" then
-        stage("console close begin")
-        rconsoledestroy()
-        consoleOpen = false state.consoleOpen = false
-        stage("console close complete")
-    end
     privateLoad("loader.lua")
 end
 
