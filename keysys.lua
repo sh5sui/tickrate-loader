@@ -64,6 +64,33 @@ local function authenticate()
     local session = openSession()
     local contentUrl = API:gsub("/v1/validate/?$", "/v1/content")
     assert(contentUrl ~= API, "API must end in /v1/validate")
+    local licenseApi = {}
+    function licenseApi.Post(path, payload)
+        assert(path == "/v1/chess/analyse", "Unsupported licensed API path.")
+        assert(type(payload) == "table", "Expected API payload.")
+        local body = {}
+        for name, value in pairs(payload) do body[name] = value end
+        body.hwid = device
+        local function fetch()
+            return send({
+                Url = API:gsub("/v1/validate/?$", "") .. path,
+                Method = "POST",
+                Headers = {
+                    ["Content-Type"] = "application/json",
+                    ["Accept"] = "application/json",
+                    ["User-Agent"] = "tickrate-rochess/1.0",
+                    ["Authorization"] = "Bearer " .. session,
+                },
+                Body = http:JSONEncode(body),
+            })
+        end
+        local response = fetch()
+        if type(response) == "table" and tonumber(response.StatusCode or response.Status) == 401 then
+            session = openSession()
+            response = fetch()
+        end
+        return response
+    end
     local privateLoad
     privateLoad = function(asset, mode)
         local function fetch()
@@ -87,7 +114,7 @@ local function authenticate()
         if mode == "raw" then return response.Body end
         local compiled, compileError = loadstring(response.Body, "tickrate.private." .. asset)
         assert(compiled, tostring(compileError))
-        return compiled(privateLoad)
+        return compiled(privateLoad, licenseApi)
     end
 
     typewrite("[+] Authentication successful.\n")
