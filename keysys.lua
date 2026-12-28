@@ -29,7 +29,7 @@ return function(state)
     }
     local allowedAssets = {["loader.lua"]=true,["uisrc.lua"]=true,["config.lua"]=true,
         ["server_hopper.lua"]=true,["server_hopper_core.lua"]=true,["fisch_events.lua"]=true}
-    for _, name in ipairs({"mmp","vef","rifo","pb","mpsstreets","universal","altfarm","drawing","fisch","rochess","kontra"}) do
+    for _, name in ipairs({"mmp","vef","rifo","pb","mpsstreets","universal","altfarm","drawing","fisch","rochess","kontra","bloxstrike"}) do
         allowedAssets["games/" .. name .. ".lua"] = true
     end
     local log = {}
@@ -129,19 +129,27 @@ end
 
 end)()(state)
 local stage = diagnostics.Stage
+if game.PlaceId == 87204735676240 or game.GameId == 10764885410 then
+    stage("Kontra route paused")
+    state.busy = false
+    warn("tickrate.wip: Kontra support is paused; the interface has moved to BloxStrike.")
+    return
+end
 local API = "https://api.nameify.cc/v1/validate"
 local http = game:GetService("HttpService")
 local send = request or http_request or (syn and syn.request)
 
-local inGame = game.PlaceId == 87204735676240 or game.GameId == 10764885410
+local inGame = game.PlaceId == 114234929420007 or game.GameId == 7633926880
 local promptInGame = (function()
 return function(options)
     local function trace(event, fields)
         if type(options.Trace) == "function" then pcall(options.Trace, event, fields) end
     end
-    trace("auth UI variant minimal-native-v1")
+    trace("auth UI variant styled-v1")
     trace("auth UI create begin")
     local Players = game:GetService("Players")
+    local Input = game:GetService("UserInputService")
+    local TweenService = game:GetService("TweenService")
     local HttpService = game:GetService("HttpService")
     local owner = Players.LocalPlayer:WaitForChild("PlayerGui")
     local ready = Instance.new("BindableEvent")
@@ -159,30 +167,47 @@ return function(options)
         return object
     end
     local function on(event, callback)
-        table.insert(connections, event:Connect(callback))
+        local connection = event:Connect(callback)
+        table.insert(connections, connection)
+    end
+    local function border(object, color)
+        node("UIStroke", {Color = color, Thickness = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border}, object)
     end
     local function label(parent, value, properties)
-        properties.Text, properties.Font, properties.TextSize = value, Enum.Font.Code, properties.TextSize or 12
-        properties.TextColor3 = properties.TextColor3 or Color3.fromRGB(205, 205, 205)
+        properties.Text, properties.Font, properties.TextSize = value, Enum.Font.Code, properties.TextSize or 11
+        properties.TextColor3 = properties.TextColor3 or Color3.fromRGB(180, 180, 180)
         properties.BackgroundTransparency, properties.BorderSizePixel = 1, 0
         return node("TextLabel", properties, parent)
     end
     local old = owner:FindFirstChild("TickrateAuthentication")
     if old then old:Destroy() end
-    local gui = node("ScreenGui", {Name="TickrateAuthentication", ResetOnSpawn=false, IgnoreGuiInset=false, DisplayOrder=100}, owner)
-    trace("auth UI native root created")
-    local window = node("Frame", {Name="LoginWindow", AnchorPoint=Vector2.new(.5,.5), Position=UDim2.fromScale(.5,.5), Size=UDim2.fromOffset(324,224), BackgroundColor3=Color3.fromRGB(22,22,22), BorderSizePixel=1, BorderColor3=Color3.fromRGB(65,65,65)}, gui)
-    trace("auth UI native frame created")
-    label(window,"tickrate.wip",{Position=UDim2.fromOffset(18,12),Size=UDim2.fromOffset(288,28),TextSize=14,TextXAlignment=Enum.TextXAlignment.Left})
-    local field=node("TextBox",{Name="LicenseKey",Position=UDim2.fromOffset(18,54),Size=UDim2.fromOffset(288,28),BackgroundColor3=Color3.fromRGB(13,13,13),BorderSizePixel=1,BorderColor3=Color3.fromRGB(55,55,55),Text="",TextTransparency=1,ClearTextOnFocus=false,Font=Enum.Font.Code,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,ClipsDescendants=true},window)
-    local mask=label(field,"license key",{Position=UDim2.fromOffset(7,0),Size=UDim2.new(1,-14,1,0),TextXAlignment=Enum.TextXAlignment.Left,TextColor3=Color3.fromRGB(125,125,125)})
-    local rememberButton=node("TextButton",{Name="Remember",Position=UDim2.fromOffset(18,88),Size=UDim2.fromOffset(288,20),BackgroundTransparency=1,BorderSizePixel=0,Text=canSave and "[x] remember key" or "saving unavailable",Font=Enum.Font.Code,TextSize=11,TextColor3=Color3.fromRGB(150,150,150),TextXAlignment=Enum.TextXAlignment.Left,AutoButtonColor=false},window)
-    local function button(name,x)
-        return node("TextButton",{Name=name,Position=UDim2.fromOffset(x,120),Size=UDim2.fromOffset(138,28),BackgroundColor3=Color3.fromRGB(34,34,34),BorderSizePixel=1,BorderColor3=Color3.fromRGB(65,65,65),Text=name:lower(),TextColor3=Color3.fromRGB(215,215,215),Font=Enum.Font.Code,TextSize=12,AutoButtonColor=false},window)
+    local gui = node("ScreenGui", {Name = "TickrateAuthentication", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 100, ZIndexBehavior = Enum.ZIndexBehavior.Sibling}, owner)
+    local window = node("CanvasGroup", {Name = "LoginWindow", AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .5), Size = UDim2.fromOffset(320, 228), BackgroundColor3 = Color3.fromRGB(12, 12, 12), BorderSizePixel = 0, GroupTransparency = 1}, gui)
+    border(window, Color3.fromRGB(71, 71, 71))
+    local scale = node("UIScale", {Scale = 1}, window)
+    local inner = node("Frame", {Position = UDim2.fromOffset(5, 5), Size = UDim2.new(1, -10, 1, -10), BackgroundColor3 = Color3.fromRGB(20, 20, 20), BorderSizePixel = 0}, window)
+    border(inner, Color3.fromRGB(39, 39, 39))
+    local strip = node("Frame", {Position = UDim2.fromOffset(1, 1), Size = UDim2.new(1, -2, 0, 1), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0}, inner)
+    node("UIGradient", {Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(82, 171, 197)), ColorSequenceKeypoint.new(.5, Color3.fromRGB(181, 85, 159)), ColorSequenceKeypoint.new(1, Color3.fromRGB(181, 199, 61))})}, strip)
+    label(inner, "tickrate.wip", {Position = UDim2.fromOffset(0, 24), Size = UDim2.new(1, 0, 0, 18), TextColor3 = Color3.fromRGB(195, 205, 175), TextSize = 12})
+    local field = node("TextBox", {Name = "LicenseKey", Position = UDim2.fromOffset(63, 55), Size = UDim2.new(1, -126, 0, 25), BackgroundColor3 = Color3.fromRGB(28, 28, 28), BorderSizePixel = 0, Text = "", TextTransparency = 1, ClearTextOnFocus = false, Font = Enum.Font.Code, TextSize = 11, TextXAlignment = Enum.TextXAlignment.Left}, inner)
+    border(field, Color3.fromRGB(5, 5, 5))
+    node("UIPadding", {PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6)}, field)
+    local mask = label(field, "license key", {Position = UDim2.fromOffset(0, 0), Size = UDim2.fromScale(1, 1), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(100, 100, 100), TextTruncate = Enum.TextTruncate.AtEnd})
+    local rememberButton = node("TextButton", {Name = "Remember", Position = UDim2.fromOffset(63, 86), Size = UDim2.new(1, -126, 0, 16), BackgroundTransparency = 1, BorderSizePixel = 0, Text = "", AutoButtonColor = false}, inner)
+    local tick = node("Frame", {Position = UDim2.fromOffset(0, 3), Size = UDim2.fromOffset(9, 9), BackgroundColor3 = remember and Color3.fromRGB(164, 184, 70) or Color3.fromRGB(36, 36, 36), BorderSizePixel = 0}, rememberButton)
+    border(tick, Color3.fromRGB(5, 5, 5))
+    label(rememberButton, canSave and "remember key" or "saving unavailable", {Position = UDim2.fromOffset(17, 0), Size = UDim2.new(1, -17, 1, 0), TextXAlignment = Enum.TextXAlignment.Left, TextSize = 10, TextColor3 = Color3.fromRGB(132, 132, 132)})
+    local function button(name, y)
+        local object = node("TextButton", {Name = name, Position = UDim2.fromOffset(63, y), Size = UDim2.new(1, -126, 0, 25), BackgroundColor3 = Color3.fromRGB(34, 34, 34), BorderSizePixel = 0, Text = name:lower(), TextColor3 = Color3.fromRGB(184, 184, 184), Font = Enum.Font.Code, TextSize = 11, AutoButtonColor = false}, inner)
+        border(object, Color3.fromRGB(5, 5, 5))
+        node("UIGradient", {Color = ColorSequence.new(Color3.fromRGB(235, 235, 235), Color3.fromRGB(130, 130, 130)), Rotation = 90}, object)
+        on(object.MouseEnter, function() object.TextColor3 = Color3.fromRGB(177, 200, 80) end)
+        on(object.MouseLeave, function() object.TextColor3 = Color3.fromRGB(184, 184, 184) end)
+        return object
     end
-    local login,exit=button("Login",18),button("Exit",168)
-    local status=label(window,"use your existing tickrate key",{Name="Status",Position=UDim2.fromOffset(18,162),Size=UDim2.fromOffset(288,42),TextSize=11,TextWrapped=true,TextColor3=Color3.fromRGB(135,135,135)})
-    trace("auth UI native controls created")
+    local login, exit = button("Login", 111), button("Exit", 143)
+    local status = label(inner, "use your existing tickrate key", {Name = "Status", Position = UDim2.fromOffset(13, 179), Size = UDim2.new(1, -26, 0, 28), TextSize = 10, TextWrapped = true, TextColor3 = Color3.fromRGB(116, 116, 116)})
     trace("auth UI created")
     local function finish(value, reason)
         if finished then return end
@@ -204,7 +229,7 @@ return function(options)
     on(rememberButton.Activated, function()
         if busy or not canSave then return end
         remember = not remember
-        rememberButton.Text = remember and "[x] remember key" or "[ ] remember key"
+        tick.BackgroundColor3 = remember and Color3.fromRGB(164, 184, 70) or Color3.fromRGB(36, 36, 36)
         if not remember then forget() end
     end)
     on(field:GetPropertyChangedSignal("Text"), function()
@@ -243,11 +268,22 @@ return function(options)
             login.Text = "welcome back"
             task.wait(.6)
             if finished then return end
+            TweenService:Create(window, TweenInfo.new(.18, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {GroupTransparency = 1}):Play()
+            task.wait(.2)
             finish({key = candidate, session = session})
         end)
     end
     on(login.Activated, submit)
     on(field.FocusLost, function(enterPressed) if enterPressed then submit() end end)
+    on(Input.InputBegan, function(event, processed)
+        if event.KeyCode == Enum.KeyCode.Escape and not processed and not Input:GetFocusedTextBox() then finish(nil, "escape") end
+    end)
+    local function resize()
+        local size = gui.AbsoluteSize
+        scale.Scale = math.max(.4, math.min(1, (size.X - 24) / 320, (size.Y - 40) / 228))
+    end
+    on(gui:GetPropertyChangedSignal("AbsoluteSize"), resize)
+    resize()
     local initial = type(options.Key) == "string" and options.Key:match("^%s*(.-)%s*$") or nil
     local source = valid(initial) and "supplied" or "manual"
     if not valid(initial) and type(readfile) == "function" then
@@ -262,6 +298,7 @@ return function(options)
         if ok then initial = cached if valid(cached) then source = "cache" end end
     end
     trace("auth UI ready", {source=source, file_available=canSave})
+    TweenService:Create(window, TweenInfo.new(.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {GroupTransparency = 0}):Play()
     if valid(initial) then field.Text = initial task.defer(submit) end
     while not finished do ready.Event:Wait() end
     ready:Destroy()
