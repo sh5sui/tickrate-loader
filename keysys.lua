@@ -29,7 +29,7 @@ return function(state)
     }
     local allowedAssets = {["loader.lua"]=true,["uisrc.lua"]=true,["config.lua"]=true,
         ["server_hopper.lua"]=true,["server_hopper_core.lua"]=true,["fisch_events.lua"]=true}
-    for _, name in ipairs({"mmp","vef","rifo","pb","mpsstreets","universal","altfarm","drawing","fisch","rochess","kontra","bloxstrike"}) do
+    for _, name in ipairs({"mmp","vef","rifo","ivf","pb","mpsstreets","universal","altfarm","drawing","fisch","rochess","kontra","bloxstrike"}) do
         allowedAssets["games/" .. name .. ".lua"] = true
     end
     local log = {}
